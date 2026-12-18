@@ -43,4 +43,10 @@ return [
     'Not found.' => 'Not found.',
     'The ticket changed in the meantime.' => 'The ticket changed in the meantime.',
     'The request was not accepted. Check the fields and try again.' => 'The request was not accepted. Check the fields and try again.',
+    'removed: unsafe file' => 'removed: unsafe file',
+    'Fill in the :attribute field.' => 'Fill in the :attribute field.',
+    'The :attribute field is too long or too large.' => 'The :attribute field is too long or too large.',
+    'Only PDF, PNG, JPEG and TXT files are accepted.' => 'Only PDF, PNG, JPEG and TXT files are accepted.',
+    'The file could not be uploaded.' => 'The file could not be uploaded.',
+    'Choose one of the listed values.' => 'Choose one of the listed values.',
 ];

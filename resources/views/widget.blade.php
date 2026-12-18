@@ -141,7 +141,7 @@
 <span class="ssw-muted">{{ \Illuminate\Support\Carbon::parse($entry['created_at'])->timezone(config('app.timezone'))->format('d/m/Y H:i') }}</span>
 {{ $entry['body'] }}@foreach ($entry['attachments'] ?? [] as $attachment)
 
-@if ($attachment['downloadable'])<a href="{{ route('support.attachments.download', ['attachment' => $attachment['id']]) }}">{{ $attachment['filename'] }}</a>@else{{ $attachment['filename'] }} ({{ $t('not available yet') }})@endif @endforeach</div>
+@if ($attachment['downloadable'])<a href="{{ route('support.attachments.download', ['attachment' => $attachment['id']]) }}">{{ $attachment['filename'] }}</a>@elseif($attachment['removed'] ?? false){{ $attachment['filename'] }} ({{ $t('removed: unsafe file') }})@else{{ $attachment['filename'] }} ({{ $t('not available yet') }})@endif @endforeach</div>
                     @endforeach
 
                     @if ($ticket['can_reopen'] ?? false)

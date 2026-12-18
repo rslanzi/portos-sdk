@@ -43,4 +43,10 @@ return [
     'Not found.' => 'Non trovato.',
     'The ticket changed in the meantime.' => 'La richiesta è cambiata nel frattempo.',
     'The request was not accepted. Check the fields and try again.' => 'Richiesta non accettata. Controlla i campi e riprova.',
+    'removed: unsafe file' => 'rimosso: file non sicuro',
+    'Fill in the :attribute field.' => 'Compila il campo :attribute.',
+    'The :attribute field is too long or too large.' => 'Il campo :attribute è troppo lungo o troppo grande.',
+    'Only PDF, PNG, JPEG and TXT files are accepted.' => 'Sono ammessi solo file PDF, PNG, JPEG e TXT.',
+    'The file could not be uploaded.' => 'Impossibile caricare il file.',
+    'Choose one of the listed values.' => 'Scegli uno dei valori in elenco.',
 ];

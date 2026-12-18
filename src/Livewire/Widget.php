@@ -155,7 +155,7 @@ final class Widget extends Component
                 'body' => ['required', 'string', 'max:10000'],
                 'impact' => ['in:,low,medium,high'],
                 ...$this->fileRules(),
-            ]);
+            ], $this->validationMessages(), $this->fieldNames());
 
             $ticket = $client->createTicket($context, [
                 'category' => $this->category,
@@ -180,7 +180,7 @@ final class Widget extends Component
                 return;
             }
 
-            $this->validate(['reply' => ['required', 'string', 'max:10000'], ...$this->fileRules()]);
+            $this->validate(['reply' => ['required', 'string', 'max:10000'], ...$this->fileRules()], $this->validationMessages(), $this->fieldNames());
             $client->reply($context, $this->ticketId, $this->reply, $this->uploadFiles($context, $client), $this->draftKey);
             $this->resetDraft();
         });
@@ -352,6 +352,43 @@ final class Widget extends Component
             409 => 'The ticket changed in the meantime.',
             default => 'The request was not accepted. Check the fields and try again.',
         };
+    }
+
+    /**
+     * The widget speaks its own language, whatever the locale of the host.
+     *
+     * @return array<string, string>
+     */
+    private function validationMessages(): array
+    {
+        return [
+            'required' => $this->translate('Fill in the :attribute field.'),
+            'max' => $this->translate('The :attribute field is too long or too large.'),
+            'mimes' => $this->translate('Only PDF, PNG, JPEG and TXT files are accepted.'),
+            'file' => $this->translate('The file could not be uploaded.'),
+            'in' => $this->translate('Choose one of the listed values.'),
+        ];
+    }
+
+    /** @return array<string, string> */
+    private function fieldNames(): array
+    {
+        return array_map($this->translate(...), [
+            'category' => 'Category',
+            'subject' => 'Subject',
+            'body' => 'Description',
+            'impact' => 'Impact',
+            'reply' => 'Your answer',
+            'files' => 'Attachments',
+            'files.*' => 'Attachments',
+        ]);
+    }
+
+    private function translate(string $key): string
+    {
+        $text = __("support::widget.{$key}", [], (string) config('support.widget.locale'));
+
+        return is_string($text) ? $text : $key;
     }
 
     /** @return array<string, list<string>> */

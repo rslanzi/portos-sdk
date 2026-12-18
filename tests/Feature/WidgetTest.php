@@ -139,3 +139,19 @@ it('shows the logo of the host only from a safe address', function (): void {
     config(['support.widget.logo_url' => 'javascript:alert(1)']);
     Livewire::test(Widget::class)->assertDontSeeHtml('javascript:alert(1)');
 });
+
+it('validates in the language of the widget, whatever the host speaks', function (): void {
+    app()->setLocale('en');
+
+    $widget = ($this->widget)()->call('newTicket')->call('createTicket');
+
+    expect($widget->errors()->first('category'))->toBe('Compila il campo Categoria.')
+        ->and($widget->errors()->first('body'))->toBe('Compila il campo Descrizione.');
+});
+
+it('says that a removed file was not safe', function (): void {
+    $widget = ($this->fill)(($this->widget)())->call('createTicket');
+    $this->hub->tickets['T1']['messages'][0]['attachments'] = [['id' => 'A', 'filename' => 'x.txt', 'downloadable' => false, 'removed' => true]];
+
+    $widget->call('showTicket', 'T1')->assertSee('rimosso: file non sicuro');
+});
