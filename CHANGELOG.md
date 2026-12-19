@@ -14,3 +14,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Dates can be shown in a configured timezone (`SUPPORT_TIMEZONE`).
 - Italian and English texts, validation messages included; the widget follows the application's language unless `support.widget.locale` is set.
 - Attachments removed as unsafe are reported as such.
+
+### Changed
+
+- **BREAKING** The package is now `rslanzi/portos-sdk` with namespace `Rslanzi\PortosSdk` (before: `rslanzi/saas-support-sdk`, `Rslanzi\SaasSupportSdk`). Applications that installed it from a folder must require the new name and update their resolvers and `config/support.php`.
+- License: MIT.
+
