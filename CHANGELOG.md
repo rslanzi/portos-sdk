@@ -1,13 +1,16 @@
 # Changelog
 
-Formato: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
 ### Added
 
 - Support widget: new requests with attachments, list with search and state filter, conversation, replies, reopening, unread counter.
-- Server-side client for the Support Desk API v1, with retries and idempotent submissions.
+- Server-side client for the Portos API v1, with retries and idempotent submissions.
 - Resolvers for applications with and without tenants.
-- Italian and English texts, validation messages included.
+- The floating button can be turned off; the host opens the drawer with the `support-open` event and reads unread answers from `support-unread`.
+- Redesigned drawer: tabs, state badges, clearer fields and messages.
+- Dates can be shown in a configured timezone (`SUPPORT_TIMEZONE`).
+- Italian and English texts, validation messages included; the widget follows the application's language unless `support.widget.locale` is set.
 - Attachments removed as unsafe are reported as such.

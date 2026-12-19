@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Rslanzi\SaasSupportSdk\Context;
+namespace Rslanzi\PortosSdk\Context;
 
 use Illuminate\Contracts\Container\Container;
-use Rslanzi\SaasSupportSdk\Contracts\TenantContextResolver;
-use Rslanzi\SaasSupportSdk\Contracts\UserContextResolver;
+use Rslanzi\PortosSdk\Contracts\TenantContextResolver;
+use Rslanzi\PortosSdk\Contracts\UserContextResolver;
 
 /** Resolved again on every call: a tenant switch or a sign out takes effect immediately. */
 final readonly class ContextResolver

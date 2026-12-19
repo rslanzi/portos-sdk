@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Rslanzi\SaasSupportSdk\Http\Exceptions;
+namespace Rslanzi\PortosSdk\Http\Exceptions;
 
 use RuntimeException;
 

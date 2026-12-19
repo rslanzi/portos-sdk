@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 use Illuminate\Http\UploadedFile;
 use Livewire\Livewire;
-use Rslanzi\SaasSupportSdk\Livewire\Widget;
+use Rslanzi\PortosSdk\Livewire\Widget;
 
 beforeEach(function (): void {
     $this->signIn();
     $this->fill = fn ($widget) => $widget->call('newTicket')
-        ->set('category', 'bug_report')->set('subject', 'PDF non si genera')->set('body', 'Errore in esportazione');
+        ->set('category', 'bug_report')->set('subject', 'PDF is not generated')->set('body', 'Export fails');
     $this->widget = fn () => Livewire::test(Widget::class)->call('openPanel');
 });
 
@@ -34,7 +34,7 @@ it('opens a ticket with an attachment and shows it without a second login', func
         ->set('files', [UploadedFile::fake()->createWithContent('log.txt', 'x')])
         ->call('createTicket')
         ->assertHasNoErrors()
-        ->assertSee('PDF non si genera')->assertSee('Errore in esportazione');
+        ->assertSee('PDF is not generated')->assertSee('Export fails');
 
     expect($this->hub->tickets)->toHaveCount(1)->and($this->hub->count('POST', 'uploads'))->toBe(1);
     $widget->set('reply', 'Altri dettagli')->call('sendReply')->assertSee('Altri dettagli')->assertSet('reply', '');
@@ -53,7 +53,7 @@ it('keeps the draft when the Hub is offline and does not duplicate on retry', fu
 
     $widget->call('createTicket')
         ->assertSee('Assistenza momentaneamente non raggiungibile')
-        ->assertSet('subject', 'PDF non si genera')->assertSet('screen', 'new');
+        ->assertSet('subject', 'PDF is not generated')->assertSet('screen', 'new');
 
     $this->hub->offline = false;
     $widget->call('createTicket')->assertSet('screen', 'ticket');
@@ -67,7 +67,7 @@ it('tells the user when an edited draft had already been received', function ():
     $widget->call('createTicket');
     $this->hub->offline = false;
 
-    $widget->set('subject', 'Altro oggetto')->call('createTicket')->assertSee('già stato ricevuto')->assertSet('screen', 'list');
+    $widget->set('subject', 'Another subject')->call('createTicket')->assertSee('già stato ricevuto')->assertSet('screen', 'list');
 
     expect($this->hub->tickets)->toHaveCount(1);
 });
@@ -80,15 +80,15 @@ it('stays usable while the Hub is down', function (): void {
 
 it('forgets ticket and draft when the tenant changes during the session', function (): void {
     $this->useTenant('a');
-    $widget = ($this->fill)(($this->widget)())->call('createTicket')->assertSee('PDF non si genera');
-    $widget->call('newTicket')->set('subject', 'Bozza del tenant A');
+    $widget = ($this->fill)(($this->widget)())->call('createTicket')->assertSee('PDF is not generated');
+    $widget->call('newTicket')->set('subject', 'Draft of tenant A');
 
     $this->useTenant('b');
 
     $widget->call('createTicket')
         ->assertSet('subject', '')->assertSet('ticketId', null)->assertSet('screen', 'list')
-        ->assertDontSee('PDF non si genera')->assertSee('contesto è cambiato');
-    $widget->call('showTicket', 'T1')->assertDontSee('PDF non si genera');
+        ->assertDontSee('PDF is not generated')->assertSee('contesto è cambiato');
+    $widget->call('showTicket', 'T1')->assertDontSee('PDF is not generated');
     expect($this->hub->tickets)->toHaveCount(1);
 });
 
@@ -97,7 +97,7 @@ it('keeps tenants apart', function (): void {
     ($this->fill)(($this->widget)())->call('createTicket');
     $this->useTenant('b');
 
-    ($this->widget)()->assertDontSee('PDF non si genera');
+    ($this->widget)()->assertDontSee('PDF is not generated');
 });
 
 it('counts unread answers without blocking the page', function (): void {
@@ -155,3 +155,44 @@ it('says that a removed file was not safe', function (): void {
 
     $widget->call('showTicket', 'T1')->assertSee('rimosso: file non sicuro');
 });
+
+it('shows dates in the widget timezone, falling back to the host one', function (?string $configured, string $expected): void {
+    config(['app.timezone' => 'UTC', 'support.widget.timezone' => $configured]);
+    $widget = ($this->fill)(($this->widget)())->call('createTicket');
+
+    $widget->call('showTicket', 'T1')->assertSee($expected);
+})->with([
+    'configured' => ['Europe/Rome', '18/12/2026 11:00'],
+    'not configured' => [null, '18/12/2026 10:00'],
+]);
+
+it('hides the floating button when the host brings its own', function (): void {
+    config(['support.widget.position' => 'none']);
+
+    Livewire::test(Widget::class)->assertDontSeeHtml('class="ssw-btn ssw-fab"')->assertSeeHtml('wire:init="refreshUnread"');
+});
+
+it('opens when the host asks with an event', function (): void {
+    Livewire::test(Widget::class)->dispatch('support-open')->assertSet('open', true)->assertSee('Le mie richieste');
+});
+
+it('stays closed on the event when disabled', function (): void {
+    config(['support.enabled' => false]);
+
+    Livewire::test(Widget::class)->dispatch('support-open')->assertSet('open', false);
+});
+
+it('tells the host how many answers are unread', function (): void {
+    ($this->fill)(($this->widget)())->call('createTicket');
+    $this->hub->tickets['T1']['unread'] = true;
+
+    Livewire::test(Widget::class)->call('refreshUnread')->assertDispatched('support-unread', count: 1);
+});
+
+it('follows the language of the host unless one is set', function (string $host, string $expected): void {
+    config(['support.widget.locale' => null]);
+    app()->setLocale($host);
+    $this->signIn();
+
+    Livewire::test(Widget::class)->dispatch('support-open')->assertSee($expected);
+})->with([['en', 'New request'], ['it', 'Nuova richiesta']]);

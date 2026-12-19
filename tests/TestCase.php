@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Rslanzi\SaasSupportSdk\Tests;
+namespace Rslanzi\PortosSdk\Tests;
 
 use Illuminate\Auth\GenericUser;
 use Livewire\LivewireServiceProvider;
 use Orchestra\Testbench\TestCase as Testbench;
-use Rslanzi\SaasSupportSdk\SupportServiceProvider;
-use Rslanzi\SaasSupportSdk\Tests\Support\CurrentTenantResolver;
-use Rslanzi\SaasSupportSdk\Tests\Support\FakeHub;
+use Rslanzi\PortosSdk\SupportServiceProvider;
+use Rslanzi\PortosSdk\Tests\Support\CurrentTenantResolver;
+use Rslanzi\PortosSdk\Tests\Support\FakeHub;
 
 abstract class TestCase extends Testbench
 {
@@ -35,6 +35,7 @@ abstract class TestCase extends Testbench
         $app['config']->set('support.api_url', 'https://hub.test');
         $app['config']->set('support.api_token', 'secret-token');
         $app['config']->set('support.retry_delay_ms', 0);
+        $app['config']->set('support.widget.locale', 'it');
     }
 
     public function signIn(string $id = '1'): GenericUser

@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-use Rslanzi\SaasSupportSdk\Context\ContextResolver;
-use Rslanzi\SaasSupportSdk\Context\ContextUnavailableException;
-use Rslanzi\SaasSupportSdk\Http\Exceptions\HubRejectedException;
-use Rslanzi\SaasSupportSdk\Http\Exceptions\HubUnavailableException;
-use Rslanzi\SaasSupportSdk\Http\SupportClient;
+use Rslanzi\PortosSdk\Context\ContextResolver;
+use Rslanzi\PortosSdk\Context\ContextUnavailableException;
+use Rslanzi\PortosSdk\Http\Exceptions\HubRejectedException;
+use Rslanzi\PortosSdk\Http\Exceptions\HubUnavailableException;
+use Rslanzi\PortosSdk\Http\SupportClient;
 
 beforeEach(function (): void {
     $this->signIn('7');

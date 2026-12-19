@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Rslanzi\SaasSupportSdk\Http;
+namespace Rslanzi\PortosSdk\Http;
 
 use Closure;
 use Illuminate\Http\Client\ConnectionException;
@@ -10,12 +10,12 @@ use Illuminate\Http\Client\Factory;
 use Illuminate\Http\Client\PendingRequest;
 use Illuminate\Http\Client\Response;
 use Illuminate\Http\UploadedFile;
-use Rslanzi\SaasSupportSdk\Context\SupportContext;
-use Rslanzi\SaasSupportSdk\Http\Exceptions\HubRejectedException;
-use Rslanzi\SaasSupportSdk\Http\Exceptions\HubUnavailableException;
+use Rslanzi\PortosSdk\Context\SupportContext;
+use Rslanzi\PortosSdk\Http\Exceptions\HubRejectedException;
+use Rslanzi\PortosSdk\Http\Exceptions\HubUnavailableException;
 
 /**
- * Server side client of the Support Desk API v1. The credential never leaves this class.
+ * Server side client of the Portos API v1. The credential never leaves this class.
  *
  * Only requests that are safe to repeat are retried: reads, the identity sync and writes with an idempotency key.
  */
@@ -144,7 +144,7 @@ final readonly class SupportClient
         }
 
         if ($response->serverError() || $response->status() === 429) {
-            throw new HubUnavailableException("Support Desk answered {$response->status()}.");
+            throw new HubUnavailableException("Portos answered {$response->status()}.");
         }
 
         if (! $response->successful()) {
@@ -168,7 +168,7 @@ final readonly class SupportClient
                 }
             } catch (ConnectionException $exception) {
                 if ($attempt >= $retries) {
-                    throw new HubUnavailableException('Support Desk cannot be reached.', previous: $exception);
+                    throw new HubUnavailableException('Portos cannot be reached.', previous: $exception);
                 }
             }
 
@@ -204,7 +204,7 @@ final readonly class SupportClient
     {
         $data = $response->json('data');
 
-        return is_array($data) ? $data : throw new HubUnavailableException('Unexpected answer from Support Desk.');
+        return is_array($data) ? $data : throw new HubUnavailableException('Unexpected answer from Portos.');
     }
 
     /** @return array{data: list<array<string, mixed>>, meta: array<string, mixed>} */
@@ -213,7 +213,7 @@ final readonly class SupportClient
         $body = $response->json();
 
         if (! is_array($body) || ! is_array($body['data'] ?? null)) {
-            throw new HubUnavailableException('Unexpected answer from Support Desk.');
+            throw new HubUnavailableException('Unexpected answer from Portos.');
         }
 
         return ['data' => array_values($body['data']), 'meta' => is_array($body['meta'] ?? null) ? $body['meta'] : []];
