@@ -169,6 +169,8 @@ composer install
 composer check
 ```
 
+See [CONTRIBUTING.md](CONTRIBUTING.md). Report vulnerabilities privately as described in [SECURITY.md](SECURITY.md).
+
 ## License
 
 [MIT](LICENSE).

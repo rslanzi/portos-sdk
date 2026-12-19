@@ -19,4 +19,3 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - **BREAKING** The package is now `rslanzi/portos-sdk` with namespace `Rslanzi\PortosSdk` (before: `rslanzi/saas-support-sdk`, `Rslanzi\SaasSupportSdk`). Applications that installed it from a folder must require the new name and update their resolvers and `config/support.php`.
 - License: MIT.
-
