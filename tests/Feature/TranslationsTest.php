@@ -3,13 +3,13 @@
 declare(strict_types=1);
 
 use Livewire\Livewire;
-use Rslanzi\SaasSupportSdk\Livewire\Widget;
+use Rslanzi\PortosSdk\Livewire\Widget;
 
 it('keeps its own wording when the host translates the same words', function (): void {
-    app('translator')->addLines(['*.Support' => 'Parola dell ospite', '*.New' => 'Nuovi'], 'it');
+    app('translator')->addLines(['*.Support' => 'Host word', '*.New' => 'Nuovi'], 'it');
     $this->signIn();
 
-    Livewire::test(Widget::class)->assertSee('Assistenza')->assertDontSee('Parola dell ospite');
+    Livewire::test(Widget::class)->assertSee('Assistenza')->assertDontSee('Host word');
 });
 
 it('has every string in every language', function (): void {

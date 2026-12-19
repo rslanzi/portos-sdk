@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Rslanzi\SaasSupportSdk\Contracts;
+namespace Rslanzi\PortosSdk\Contracts;
 
-use Rslanzi\SaasSupportSdk\Context\ExternalTenantContext;
+use Rslanzi\PortosSdk\Context\ExternalTenantContext;
 
 /** Tells the tenant the signed in user is currently authorized on, from the host's tenancy. */
 interface TenantContextResolver

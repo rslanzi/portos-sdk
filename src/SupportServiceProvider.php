@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Rslanzi\SaasSupportSdk;
+namespace Rslanzi\PortosSdk;
 
 use Illuminate\Support\ServiceProvider;
 use Livewire\Livewire;
-use Rslanzi\SaasSupportSdk\Livewire\Widget;
+use Rslanzi\PortosSdk\Livewire\Widget;
 
 final class SupportServiceProvider extends ServiceProvider
 {

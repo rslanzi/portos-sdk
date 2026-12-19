@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 use Illuminate\Support\Facades\Route;
-use Rslanzi\SaasSupportSdk\Http\Controllers\DownloadAttachmentController;
+use Rslanzi\PortosSdk\Http\Controllers\DownloadAttachmentController;
 
 Route::middleware((array) config('support.route_middleware'))
     ->get('support/attachments/{attachment}', DownloadAttachmentController::class)

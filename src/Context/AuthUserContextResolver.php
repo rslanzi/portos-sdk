@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Rslanzi\SaasSupportSdk\Context;
+namespace Rslanzi\PortosSdk\Context;
 
 use Illuminate\Contracts\Auth\Factory;
-use Rslanzi\SaasSupportSdk\Contracts\UserContextResolver;
+use Rslanzi\PortosSdk\Contracts\UserContextResolver;
 
 /** Default resolver: the default guard, with `name` and `email` attributes. */
 final readonly class AuthUserContextResolver implements UserContextResolver

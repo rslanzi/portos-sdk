@@ -49,4 +49,5 @@ return [
     'Only PDF, PNG, JPEG and TXT files are accepted.' => 'Sono ammessi solo file PDF, PNG, JPEG e TXT.',
     'The file could not be uploaded.' => 'Impossibile caricare il file.',
     'Choose one of the listed values.' => 'Scegli uno dei valori in elenco.',
+    'PDF, PNG, JPEG or TXT. Up to 5 files of 10 MiB each.' => 'PDF, PNG, JPEG o TXT. Massimo 5 file da 10 MiB.',
 ];

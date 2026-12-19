@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Rslanzi\SaasSupportSdk\Http\Controllers;
+namespace Rslanzi\PortosSdk\Http\Controllers;
 
 use Illuminate\Http\Response;
-use Rslanzi\SaasSupportSdk\Context\ContextResolver;
-use Rslanzi\SaasSupportSdk\Context\ContextUnavailableException;
-use Rslanzi\SaasSupportSdk\Http\Exceptions\HubRejectedException;
-use Rslanzi\SaasSupportSdk\Http\Exceptions\HubUnavailableException;
-use Rslanzi\SaasSupportSdk\Http\SupportClient;
+use Rslanzi\PortosSdk\Context\ContextResolver;
+use Rslanzi\PortosSdk\Context\ContextUnavailableException;
+use Rslanzi\PortosSdk\Http\Exceptions\HubRejectedException;
+use Rslanzi\PortosSdk\Http\Exceptions\HubUnavailableException;
+use Rslanzi\PortosSdk\Http\SupportClient;
 use Symfony\Component\HttpFoundation\HeaderUtils;
 
 /** The browser never talks to the Hub: files pass through the host, always as downloads. */

@@ -1,50 +1,50 @@
-# rslanzi/saas-support-sdk
+# rslanzi/portos-sdk
 
-Widget di assistenza e client server-side per collegare un'applicazione Laravel al Support Desk. Il browser parla solo con il SaaS: il SaaS parla con l'Hub.
+Support widget and server-side client that connect a Laravel application to Portos. The browser talks only to your SaaS: your SaaS talks to the Hub.
 
-## Requisiti
+## Requirements
 
 PHP 8.3+, Laravel 13, Livewire 4.
 
-## Installazione
+## Installation
 
-Il package non è pubblicato: si installa da cartella (o da repository Git privato).
+The package is not published yet: install it from a folder (or a Git repository).
 
 ```bash
-composer config repositories.support-sdk path ../support-sdk
-composer require rslanzi/saas-support-sdk:@dev
+composer config repositories.portos-sdk path ../portos-sdk
+composer require rslanzi/portos-sdk:@dev
 php artisan vendor:publish --tag=support-config
 ```
 
 ```dotenv
 SUPPORT_API_URL=https://support.example.test
-SUPPORT_API_TOKEN=            # credenziale dell'installazione, solo sul server
+SUPPORT_API_TOKEN=""          # installation credential, server only; quoted because it contains "|"
 SUPPORT_APP_VERSION=1.0.0
 ```
 
-La credenziale si emette dal back office dell'Hub (Prodotti, installazione, nuova credenziale). Una per installazione e ambiente.
+Issue the credential from the Hub back office (Products, installation, new credential). One per installation and environment.
 
-Nel layout, per gli utenti autenticati:
+In the layout, for authenticated users:
 
 ```blade
 <livewire:support.widget />
-{{-- oppure, con contesto diagnostico --}}
+{{-- or, with diagnostic context --}}
 <livewire:support.widget module="invoices" :correlation-id="$requestId" />
 ```
 
-Il layout deve caricare Livewire (incluso di default nelle pagine che hanno un componente).
+The layout must load Livewire (included by default on pages that have a component).
 
-## Identità senza tenant
+## Identity without tenants
 
-Basta la configurazione predefinita: utente dal guard di default, con `name` ed `email`. L'identificativo è `getAuthIdentifier()`; deve restare stabile.
+The default configuration is enough: the user of the default guard, with `name` and `email`. The identifier is `getAuthIdentifier()`; it must stay stable.
 
-## Identità multi-tenant
+## Multi-tenant identity
 
 ```php
 namespace App\Support;
 
-use Rslanzi\SaasSupportSdk\Context\ExternalTenantContext;
-use Rslanzi\SaasSupportSdk\Contracts\TenantContextResolver;
+use Rslanzi\PortosSdk\Context\ExternalTenantContext;
+use Rslanzi\PortosSdk\Contracts\TenantContextResolver;
 
 final class TenantResolver implements TenantContextResolver
 {
@@ -53,7 +53,7 @@ final class TenantResolver implements TenantContextResolver
         $user = auth()->user();
         $team = $user?->currentTeam;
 
-        // Solo un tenant di cui l'utente fa davvero parte; mai un ID preso dalla richiesta.
+        // Only a tenant the user really belongs to; never an ID taken from the request.
         if ($team === null || ! $user->belongsToTeam($team)) {
             return null;
         }
@@ -70,32 +70,47 @@ final class TenantResolver implements TenantContextResolver
 ```php
 // config/support.php
 'tenant_resolver' => App\Support\TenantResolver::class,
-'tenancy_required' => true,   // senza tenant risolto, tutto negato
+'tenancy_required' => true,   // without a resolved tenant, everything is denied
 'route_middleware' => ['web', 'auth', 'tenant'],
 ```
 
-Se la tenancy dipende da un middleware (sottodominio, parametro di rotta), va registrato anche per le richieste di Livewire, altrimenti le azioni del widget girano senza tenant:
+If tenancy depends on a middleware (subdomain, route parameter), register it for Livewire requests too, otherwise the widget actions run without a tenant:
 
 ```php
 Livewire::addPersistentMiddleware([App\Http\Middleware\SetTenant::class]);
 ```
 
-## Comportamento
+## Behaviour
 
-- Il contesto è ricalcolato a ogni azione. Se cambia utente o tenant, bozza e ticket aperto vengono scartati.
-- Hub non raggiungibile: la pagina del SaaS funziona, il testo resta nel widget, il nuovo invio non duplica. Il contatore non letti si ferma per 60 secondi.
-- Gli allegati passano dal SaaS (`/support/attachments/{id}`) e sono sempre scaricati, mai aperti nel browser.
-- Caricamento file: valgono anche i limiti di upload di PHP e Livewire del SaaS (10 MiB per file).
+- The context is recomputed on every action. If the user or tenant changes, the draft and the open ticket are discarded.
+- Hub unreachable: the SaaS page works, the text stays in the widget, sending again does not duplicate. The unread counter pauses for 60 seconds.
+- Attachments go through the SaaS (`/support/attachments/{id}`) and are always downloaded, never opened in the browser.
+- File upload: the SaaS's PHP and Livewire upload limits apply too (10 MiB per file).
 
-## Personalizzazione
+## Customisation
 
-`config/support.php`: posizione, colore, etichetta, logo, lingua (`it`, `en`). Viste e testi: `--tag=support-views`, `--tag=support-lang`. Gli stili sono in linea con prefisso `ssw-`: con una Content Security Policy stretta vanno autorizzati.
+`config/support.php`: position, colour, label, logo, language (`it`, `en`; by default it follows the application), time zone for dates (`SUPPORT_TIMEZONE`, otherwise the application's). Views and texts: `--tag=support-views`, `--tag=support-lang`. Styles are inline with the `ssw-` prefix: a strict Content Security Policy must allow them.
 
-## Rimozione
+## Removal
 
-`SUPPORT_ENABLED=false` nasconde il widget. Per rimuoverlo: togliere il tag Blade e `composer remove`. Il package non crea tabelle.
+`SUPPORT_ENABLED=false` hides the widget. To remove it: delete the Blade tag and run `composer remove`. The package creates no tables.
 
-## Sviluppo
+## Your own button
+
+With `'position' => 'none'` the floating button disappears. Keep the component in the layout, once; your application's button opens it with an event and receives the number of unread replies:
+
+```blade
+<button type="button"
+    x-data="{ unread: 0 }"
+    x-on:support-unread.window="unread = $event.detail.count"
+    x-on:click="Livewire.dispatch('support-open')">
+    Support <span x-show="unread" x-text="'(' + unread + ')'"></span>
+</button>
+```
+
+If the button sits in a dialog or modal panel, close it before opening support, otherwise it covers it.
+
+## Development
 
 ```bash
 composer install

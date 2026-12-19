@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Rslanzi\SaasSupportSdk\Livewire;
+namespace Rslanzi\PortosSdk\Livewire;
 
 use Closure;
 use Illuminate\Contracts\View\View;
@@ -11,15 +11,16 @@ use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 use Livewire\Attributes\Locked;
+use Livewire\Attributes\On;
 use Livewire\Component;
 use Livewire\WithFileUploads;
-use Rslanzi\SaasSupportSdk\Context\ContextResolver;
-use Rslanzi\SaasSupportSdk\Context\ContextUnavailableException;
-use Rslanzi\SaasSupportSdk\Context\SupportContext;
-use Rslanzi\SaasSupportSdk\Http\Exceptions\HubRejectedException;
-use Rslanzi\SaasSupportSdk\Http\Exceptions\HubUnavailableException;
-use Rslanzi\SaasSupportSdk\Http\Exceptions\SupportException;
-use Rslanzi\SaasSupportSdk\Http\SupportClient;
+use Rslanzi\PortosSdk\Context\ContextResolver;
+use Rslanzi\PortosSdk\Context\ContextUnavailableException;
+use Rslanzi\PortosSdk\Context\SupportContext;
+use Rslanzi\PortosSdk\Http\Exceptions\HubRejectedException;
+use Rslanzi\PortosSdk\Http\Exceptions\HubUnavailableException;
+use Rslanzi\PortosSdk\Http\Exceptions\SupportException;
+use Rslanzi\PortosSdk\Http\SupportClient;
 
 /**
  * The support drawer. Ticket data is fetched at every render and never stored in the component;
@@ -106,8 +107,14 @@ final class Widget extends Component
         ]);
     }
 
+    /** Also opened by the host application, with `Livewire.dispatch('support-open')`. */
+    #[On('support-open')]
     public function openPanel(): void
     {
+        if (! $this->enabled) {
+            return;
+        }
+
         $this->open = true;
         $this->attempt(fn (SupportContext $context, SupportClient $client) => $client->sync($context));
     }
@@ -207,12 +214,14 @@ final class Widget extends Component
 
         try {
             $this->unread = count(array_filter(app(SupportClient::class)->ticketsOnce($context)['data'], fn (array $ticket): bool => (bool) $ticket['unread']));
+            // For a button the host draws itself.
+            $this->dispatch('support-unread', count: $this->unread);
         } catch (SupportException $exception) {
             if ($exception instanceof HubUnavailableException) {
                 Cache::put(self::HUB_DOWN, true, 60);
             }
 
-            Log::warning('Support Desk unread count failed', ['reason' => $exception->getMessage()]);
+            Log::warning('Portos unread count failed', ['reason' => $exception->getMessage()]);
         }
     }
 
@@ -237,7 +246,7 @@ final class Widget extends Component
             }, rendering: true);
         }
 
-        return view('support::widget', [...$data, 'locale' => (string) config('support.widget.locale')]);
+        return view('support::widget', [...$data, 'locale' => $this->locale()]);
     }
 
     /** @return list<array<string, mixed>> */
@@ -321,7 +330,7 @@ final class Widget extends Component
         } catch (HubRejectedException $exception) {
             $this->explain($exception);
         } catch (SupportException $exception) {
-            Log::warning('Support Desk unavailable', ['reason' => $exception->getMessage()]);
+            Log::warning('Portos unavailable', ['reason' => $exception->getMessage()]);
             $this->notice = 'Support is temporarily unreachable. Your text is kept: try again shortly.';
         }
     }
@@ -386,7 +395,7 @@ final class Widget extends Component
 
     private function translate(string $key): string
     {
-        $text = __("support::widget.{$key}", [], (string) config('support.widget.locale'));
+        $text = __("support::widget.{$key}", [], $this->locale());
 
         return is_string($text) ? $text : $key;
     }
@@ -412,5 +421,10 @@ final class Widget extends Component
         }
 
         return $ids;
+    }
+
+    private function locale(): string
+    {
+        return (string) (config('support.widget.locale') ?: app()->getLocale());
     }
 }
