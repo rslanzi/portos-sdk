@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Rslanzi\SaasSupportSdk\Tests\Support;
+namespace Rslanzi\PortosSdk\Tests\Support;
 
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Client\Request;

@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-use Rslanzi\SaasSupportSdk\Context\AuthUserContextResolver;
-use Rslanzi\SaasSupportSdk\Context\NullTenantContextResolver;
+use Rslanzi\PortosSdk\Context\AuthUserContextResolver;
+use Rslanzi\PortosSdk\Context\NullTenantContextResolver;
 
 return [
     'enabled' => env('SUPPORT_ENABLED', true),
@@ -25,10 +25,13 @@ return [
     'route_middleware' => ['web', 'auth'],
 
     'widget' => [
+        // bottom-right, bottom-left, or none when the host draws its own button (see README).
         'position' => 'bottom-right',
         'primary_color' => '#0f766e',
         'label' => null,
         'logo_url' => env('SUPPORT_LOGO_URL'),
-        'locale' => 'it',
+        'locale' => null, // null follows the application's language
+        // Where dates are read. Null: the host application timezone.
+        'timezone' => env('SUPPORT_TIMEZONE'),
     ],
 ];

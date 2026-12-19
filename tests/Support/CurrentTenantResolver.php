@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Rslanzi\SaasSupportSdk\Tests\Support;
+namespace Rslanzi\PortosSdk\Tests\Support;
 
-use Rslanzi\SaasSupportSdk\Context\ExternalTenantContext;
-use Rslanzi\SaasSupportSdk\Contracts\TenantContextResolver;
+use Rslanzi\PortosSdk\Context\ExternalTenantContext;
+use Rslanzi\PortosSdk\Contracts\TenantContextResolver;
 
 final class CurrentTenantResolver implements TenantContextResolver
 {

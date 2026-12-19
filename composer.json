@@ -1,8 +1,8 @@
 {
-    "name": "rslanzi/saas-support-sdk",
-    "description": "Support Desk widget and server-side client for Laravel SaaS applications.",
+    "name": "rslanzi/portos-sdk",
+    "description": "Portos widget and server-side client for Laravel SaaS applications.",
     "type": "library",
-    "license": "proprietary",
+    "license": "MIT",
     "require": {
         "php": "^8.3",
         "illuminate/contracts": "^13.0",
@@ -18,13 +18,13 @@
         "pestphp/pest-plugin-laravel": "^4.0 || ^5.0"
     },
     "autoload": {
-        "psr-4": { "Rslanzi\\SaasSupportSdk\\": "src/" }
+        "psr-4": { "Rslanzi\\PortosSdk\\": "src/" }
     },
     "autoload-dev": {
-        "psr-4": { "Rslanzi\\SaasSupportSdk\\Tests\\": "tests/" }
+        "psr-4": { "Rslanzi\\PortosSdk\\Tests\\": "tests/" }
     },
     "extra": {
-        "laravel": { "providers": ["Rslanzi\\SaasSupportSdk\\SupportServiceProvider"] }
+        "laravel": { "providers": ["Rslanzi\\PortosSdk\\SupportServiceProvider"] }
     },
     "scripts": {
         "test": "pest",

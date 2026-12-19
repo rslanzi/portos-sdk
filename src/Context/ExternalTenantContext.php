@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Rslanzi\SaasSupportSdk\Context;
+namespace Rslanzi\PortosSdk\Context;
 
 final readonly class ExternalTenantContext
 {
