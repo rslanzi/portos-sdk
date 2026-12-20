@@ -4,6 +4,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-19
+
 ### Added
 
 - Support widget: new requests with attachments, list with search and state filter, conversation, replies, reopening, unread counter.
