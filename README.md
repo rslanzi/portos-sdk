@@ -8,11 +8,8 @@ PHP 8.3+, Laravel 13, Livewire 4.
 
 ## Installation
 
-The package is not published yet: install it from a folder (or a Git repository).
-
 ```bash
-composer config repositories.portos-sdk path ../portos-sdk
-composer require rslanzi/portos-sdk:@dev
+composer require rslanzi/portos-sdk
 php artisan vendor:publish --tag=support-config
 ```
 
